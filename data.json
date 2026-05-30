@@ -1,0 +1,140 @@
+{
+  "customers": [
+    {
+      "id": "1",
+      "name": "امیرحسین رضایی",
+      "phone": "09121234567",
+      "email": "rezaei@aryanovin.ir",
+      "company": "شرکت فناوری نوین آریا",
+      "status": "active"
+    },
+    {
+      "id": "2",
+      "name": "مریم حسینی",
+      "phone": "09129876543",
+      "email": "hosseini@aseman.co",
+      "company": "آژانس مسافرتی آسمان",
+      "status": "active"
+    },
+    {
+      "id": "3",
+      "name": "سهراب سپهری",
+      "phone": "09214567890",
+      "email": "sepehri@fouladco.com",
+      "company": "صنایع فولاد کوثر",
+      "status": "inactive"
+    },
+    {
+      "id": "4",
+      "name": "سارا کریمی",
+      "phone": "09355551234",
+      "email": "karimi@fardabiz.com",
+      "company": "استارتاپ فردا",
+      "status": "active"
+    }
+  ],
+  "services": [
+    {
+      "id": "s1",
+      "customerId": "1",
+      "type": "domain",
+      "name": "aryanovin.ir",
+      "provider": "IRNIC (ایران)",
+      "cost": 1200000,
+      "price": 1800000,
+      "registrationDate": "2025-06-05",
+      "expiryDate": "2026-06-05",
+      "renewalStatus": "pending"
+    },
+    {
+      "id": "s2",
+      "customerId": "1",
+      "type": "server",
+      "name": "سرور اختصاصی بایرن",
+      "provider": "Hetzner (آلمان)",
+      "cost": 15000000,
+      "price": 18500000,
+      "registrationDate": "2025-06-15",
+      "expiryDate": "2026-06-15",
+      "renewalStatus": "unpaid"
+    },
+    {
+      "id": "s3",
+      "customerId": "2",
+      "type": "ssl",
+      "name": "SSL Wildcard - asemantravel.com",
+      "provider": "Certum",
+      "cost": 3400000,
+      "price": 4500000,
+      "registrationDate": "2025-05-10",
+      "expiryDate": "2026-05-10",
+      "renewalStatus": "paid"
+    },
+    {
+      "id": "s4",
+      "customerId": "2",
+      "type": "domain",
+      "name": "asemantravel.com",
+      "provider": "Realtime Register",
+      "cost": 11000000,
+      "price": 14000000,
+      "registrationDate": "2025-06-12",
+      "expiryDate": "2026-06-12",
+      "renewalStatus": "unpaid"
+    },
+    {
+      "id": "s5",
+      "customerId": "4",
+      "type": "domain",
+      "name": "fardabiz.com",
+      "provider": "آروان کلود",
+      "cost": 1200000,
+      "price": 1800000,
+      "registrationDate": "2025-06-03",
+      "expiryDate": "2026-06-03",
+      "renewalStatus": "pending"
+    },
+    {
+      "id": "s6",
+      "customerId": "1",
+      "type": "server",
+      "name": "سرور کلود پارسیس",
+      "provider": "پارس پک",
+      "cost": 4200000,
+      "price": 6000000,
+      "registrationDate": "2025-11-01",
+      "expiryDate": "2026-11-01",
+      "renewalStatus": "paid"
+    }
+  ],
+  "gatewayConfig": {
+    "smsUrl": "https://api.kavenegar.com/v1/",
+    "smsApiKey": "KAV_API_MOCK_9823472",
+    "smsSender": "10008585",
+    "smsPattern": "rooydad-expiry-alert",
+    "baleToken": "BALE_MOCK_230985223:AAE_rooydadpro",
+    "baleChatId": "875634592"
+  },
+  "reminders": [
+    {
+      "id": "r1",
+      "serviceId": "s3",
+      "serviceName": "SSL Wildcard - asemantravel.com",
+      "customerName": "مریم حسینی",
+      "channel": "bale",
+      "status": "sent",
+      "sentAt": "2026-05-28T10:15:00Z",
+      "message": "سلام مریم حسینی گرامی، سرویس SSL Wildcard - asemantravel.com شما منقضی شده است. لطفا جهت تمدید اقدام فرمایید."
+    },
+    {
+      "id": "r2",
+      "serviceId": "s3",
+      "serviceName": "SSL Wildcard - asemantravel.com",
+      "customerName": "مریم حسینی",
+      "channel": "sms",
+      "status": "sent",
+      "sentAt": "2026-05-29T08:00:00Z",
+      "message": "مشترک گرامی مریم حسینی، سرویس SSL شما منقضی شده است. رویداد پرو."
+    }
+  ]
+}

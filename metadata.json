@@ -1,0 +1,6 @@
+{
+  "name": "RooydadPro - Expiry and Customer CRM",
+  "description": "An elegant, Swiss-style Customer and Server/Domain Expiry Management System with Persian RTL support, Gregorian-to-Jalali calendar mapping, and reminder logs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

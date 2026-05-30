@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: rooydadpro_postgres
+    restart: always
+    environment:
+      POSTGRES_DB: rooydadpro_db
+      POSTGRES_USER: rooydadpro_admin
+      POSTGRES_PASSWORD: SecurePass_93247!
+    volumes:
+      # Named Docker Volume for robust PostgreSQL persistence
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - rooydad_net
+
+  web:
+    build: .
+    container_name: rooydadpro_django_web
+    restart: always
+    command: sh -c "python manage.py migrate --noinput && python manage.py collectstatic --noinput && gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3"
+    volumes:
+      - static_volume:/app/staticfiles
+      - media_volume:/app/media
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=False
+      - SECRET_KEY=django-insecure-rooydadpro-swiss-style-secret-key-928347
+      - DB_NAME=rooydadpro_db
+      - DB_USER=rooydadpro_admin
+      - DB_PASSWORD=SecurePass_93247!
+      - DB_HOST=db
+      - DB_PORT=5432
+      # Gateways environment defaults
+      - SMS_GATEWAY_URL=https://api.kavenegar.com/v1/
+      - SMS_API_KEY=YOUR_SMS_API_KEY
+      - BALE_BOT_TOKEN=YOUR_BALE_BOT_TOKEN
+    depends_on:
+      - db
+    networks:
+      - rooydad_net
+
+volumes:
+  # Absolute Persistent Docker Volume Mapping declarations
+  pgdata:
+    driver: local
+  static_volume:
+    driver: local
+  media_volume:
+    driver: local
+
+networks:
+  rooydad_net:
+    driver: bridge

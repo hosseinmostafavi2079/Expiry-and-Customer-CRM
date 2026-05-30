@@ -1,0 +1,6 @@
+django>=4.2,<5.1
+psycopg2-binary>=2.9.6
+gunicorn>=21.2.0
+python-dotenv>=1.0.1
+jdatetime>=5.0.0
+requests>=2.31.0
